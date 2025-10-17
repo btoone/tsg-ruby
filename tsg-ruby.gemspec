@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-require_relative "lib/tsg/ruby/version"
+require_relative "lib/tsg/version"
 
 Gem::Specification.new do |spec|
   spec.name = "tsg-ruby"
-  spec.version = Tsg::Ruby::VERSION
+  spec.version = Tsg::VERSION
   spec.authors = ["Brandon Toone"]
   spec.email = ["780144+btoone@users.noreply.github.com"]
 
