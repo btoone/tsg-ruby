@@ -21,6 +21,10 @@ module Tsg
         def to_hash
           to_h
         end
+
+        def inspect
+          "#<#{self.class} #{to_h.inspect}>"
+        end
       end
     end
   end
