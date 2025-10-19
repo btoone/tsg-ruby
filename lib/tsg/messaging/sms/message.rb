@@ -1,0 +1,23 @@
+module Tsg
+  module Messaging
+    module Sms
+      class Message
+        attr_reader :from, :to, :body
+
+        def initialize(from:, to:, body:)
+          @from = from
+          @to = to
+          @body = body
+        end
+
+        def to_h
+          {
+            from: @from,
+            to: @to,
+            body: @body
+          }
+        end
+      end
+    end
+  end
+end

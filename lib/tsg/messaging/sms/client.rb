@@ -2,8 +2,8 @@ module Tsg
   module Messaging
     module Sms
       class Client
-        def send_message(data)
-          Net::HTTP.post(uri, data.to_json)
+        def send_message(message)
+          Net::HTTP.post(uri, message.to_json)
           Response.new
         end
 

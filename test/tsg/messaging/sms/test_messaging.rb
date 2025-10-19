@@ -6,11 +6,13 @@ class Tsg::Messaging::Sms::TestMessaging < Minitest::Test
   def setup
     stub_sms_request
 
-    @client = client_class.new
+    @sms_client = client_class.new
   end
 
-  def test_sends_a_message
-    response = @client.send_message(expected_body)
+  def test_send_a_message
+    message = Tsg::Messaging::Sms::Message.new(**expected_body).to_h
+
+    response = @sms_client.send_message(**message)
 
     assert_requested :post, expected_uri, body: expected_body.to_json, times: 1
     assert_kind_of Tsg::Messaging::Sms::Response, response
