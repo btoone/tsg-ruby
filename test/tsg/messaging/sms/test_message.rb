@@ -24,6 +24,10 @@ class Tsg::Messaging::Sms::TestMessage < Minitest::Test
     assert_output(expected_output) { puts @message.inspect }
   end
 
+  def test_access_existing_attributes
+    assert_equal "Test message", @message[:body]
+  end
+
   private
 
   def message_class

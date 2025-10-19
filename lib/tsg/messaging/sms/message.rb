@@ -1,8 +1,14 @@
+require "forwardable"
+
 module Tsg
   module Messaging
     module Sms
       class Message
+        extend Forwardable
+
         attr_reader :from, :to, :body
+
+        def_delegators :to_h, :[]
 
         def initialize(from:, to:, body:)
           @from = from
