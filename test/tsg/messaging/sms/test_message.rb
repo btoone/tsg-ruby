@@ -1,0 +1,34 @@
+require "test_helper"
+
+class Tsg::Messaging::Sms::TestMessage < Minitest::Test
+  def setup
+    @message = message_class.new(**message_params)
+  end
+
+  def test_to_hash_returns_a_hash
+    result = @message.to_hash
+    assert_kind_of Hash, result
+    assert_equal message_params, result
+  end
+
+  def test_can_be_splatted_as_keywords
+    keyword_receiver = ->(**kwargs) { kwargs }
+    result = keyword_receiver.call(**@message)
+
+    assert_equal message_params, result
+  end
+
+  private
+
+  def message_class
+    Tsg::Messaging::Sms::Message
+  end
+
+  def message_params
+    {
+      from: "18019990001",
+      to: "18019990002",
+      body: "Test message"
+    }
+  end
+end

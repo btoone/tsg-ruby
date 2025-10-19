@@ -10,7 +10,7 @@ class Tsg::Messaging::Sms::TestMessaging < Minitest::Test
   end
 
   def test_send_a_message
-    message = Tsg::Messaging::Sms::Message.new(**expected_body).to_h
+    message = Tsg::Messaging::Sms::Message.new(**expected_body)
 
     response = @sms_client.send_message(**message)
 

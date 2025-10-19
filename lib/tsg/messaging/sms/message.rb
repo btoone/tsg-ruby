@@ -17,6 +17,10 @@ module Tsg
             body: @body
           }
         end
+
+        def to_hash
+          to_h
+        end
       end
     end
   end
