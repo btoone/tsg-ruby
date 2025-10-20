@@ -1,3 +1,7 @@
+require "net/http"
+require "json"
+require "uri"
+
 module Tsg
   module Messaging
     module Sms
