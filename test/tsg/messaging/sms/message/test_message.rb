@@ -1,6 +1,6 @@
-require_relative "../../../test_helper"
+require_relative "../../../../test_helper"
 
-class Tsg::Messaging::Sms::TestMessage < Minitest::Test
+class Tsg::Messaging::Sms::Message::TestMessage < Minitest::Test
   def setup
     @message = message_class.new(**message_params)
   end
