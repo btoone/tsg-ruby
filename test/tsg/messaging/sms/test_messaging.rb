@@ -22,7 +22,12 @@ class Tsg::Messaging::Sms::TestMessaging < Minitest::Test
 
   def stub_sms_request
     stub_request(:post, expected_uri)
-      .with(body: expected_body.to_json)
+      .with(
+        body: expected_body.to_json,
+        headers: {
+          content_type: "application/json"
+        }
+      )
       .to_return(status: 200, body: expected_response.to_json, headers: {})
   end
 

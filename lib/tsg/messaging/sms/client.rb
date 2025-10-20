@@ -7,12 +7,20 @@ module Tsg
     module Sms
       class Client
         def send_message(**message)
-          Net::HTTP.post(uri, message.to_json)
+          Net::HTTP.post(uri, message.to_json, headers)
           Response.new
         end
 
         def uri
           URI.join(HOSTNAME, "/messages")
+        end
+
+        private
+
+        def headers
+          {
+            "Content-Type" => "application/json"
+          }
         end
       end
     end
