@@ -21,11 +21,14 @@ class Tsg::Messaging::Sms::TestMessaging < Minitest::Test
   private
 
   def stub_sms_request
+    api_key = "abc1234"
+
     stub_request(:post, expected_uri)
       .with(
         body: expected_body.to_json,
         headers: {
-          content_type: "application/json"
+          content_type: "application/json",
+          authorization: "Bearer #{api_key}"
         }
       )
       .to_return(status: 200, body: expected_response.to_json, headers: {})
