@@ -45,7 +45,7 @@ class Tsg::Messaging::Sms::TestMessaging < Minitest::Test
   def expected_body
     {
       from: "18019990001",
-      to: "18019990002",
+      to: ["18019990002"],
       body: "Test message"
     }
   end

@@ -19,7 +19,7 @@ class Tsg::Messaging::Sms::TestMessage < Minitest::Test
   end
 
   def test_inspect_output_is_readable_format
-    expected_output = "#<Tsg::Messaging::Sms::Message {from: \"18019990001\", to: \"18019990002\", body: \"Test message\"}>\n"
+    expected_output = "#<Tsg::Messaging::Sms::Message {from: \"18019990001\", to: [\"18019990002\"], body: \"Test message\"}>\n"
 
     assert_output(expected_output) { puts @message.inspect }
   end
@@ -37,7 +37,7 @@ class Tsg::Messaging::Sms::TestMessage < Minitest::Test
   def message_params
     {
       from: "18019990001",
-      to: "18019990002",
+      to: ["18019990002"],
       body: "Test message"
     }
   end

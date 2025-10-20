@@ -12,7 +12,7 @@ module Tsg
 
         def initialize(from:, to:, body:)
           @from = from
-          @to = to
+          @to = Array(to)
           @body = body
         end
 
