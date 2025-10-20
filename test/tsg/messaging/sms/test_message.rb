@@ -1,4 +1,4 @@
-require "test_helper"
+require_relative "../../../test_helper"
 
 class Tsg::Messaging::Sms::TestMessage < Minitest::Test
   def setup
@@ -24,7 +24,7 @@ class Tsg::Messaging::Sms::TestMessage < Minitest::Test
     assert_output(expected_output) { puts @message.inspect }
   end
 
-  def test_access_existing_attributes
+  def test_access_existing_attributes_as_a_hash
     assert_equal "Test message", @message[:body]
   end
 
