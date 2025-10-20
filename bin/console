@@ -2,10 +2,11 @@
 # frozen_string_literal: true
 
 require "bundler/setup"
+require "pry"
 require "tsg"
 
-# You can add fixtures and/or initialization code here to make experimenting
-# with your gem easier. You can also use a different console, if you like.
+# require "irb"
+# IRB.start(__FILE__)
 
-require "irb"
-IRB.start(__FILE__)
+# Start Pry with Tsg context
+Pry.start(Tsg)
