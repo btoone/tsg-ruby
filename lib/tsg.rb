@@ -14,6 +14,10 @@ module Tsg
 
   class Configuration
     attr_accessor :api_key
+
+    def valid?
+      api_key && !api_key.empty?
+    end
   end
 end
 
