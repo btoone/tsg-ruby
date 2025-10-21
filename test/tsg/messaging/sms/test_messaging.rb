@@ -1,9 +1,12 @@
-require "test_helper"
+require_relative "../../../test_helper"
 
 class Tsg::Messaging::Sms::TestMessaging < Minitest::Test
   include Support::FixtureHelpers
 
   def setup
+    Tsg.configure do |config|
+      config.api_key = "abc1234"
+    end
     stub_sms_request
 
     @sms_client = client_class.new
@@ -21,14 +24,12 @@ class Tsg::Messaging::Sms::TestMessaging < Minitest::Test
   private
 
   def stub_sms_request
-    api_key = "abc1234"
-
     stub_request(:post, expected_uri)
       .with(
         body: expected_body.to_json,
         headers: {
           content_type: "application/json",
-          authorization: "Bearer #{api_key}"
+          authorization: "Bearer #{Tsg.configuration.api_key}"
         }
       )
       .to_return(status: 200, body: expected_response.to_json, headers: {})

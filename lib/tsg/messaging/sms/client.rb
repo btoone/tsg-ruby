@@ -6,6 +6,10 @@ module Tsg
   module Messaging
     module Sms
       class Client
+        def initialize(config = Tsg.configuration)
+          @config = config
+        end
+
         def send_message(**message)
           Net::HTTP.post(uri, message.to_json, headers)
           Response.new
@@ -20,7 +24,7 @@ module Tsg
         def headers
           {
             "Content-Type" => "application/json",
-            "Authorization" => "Bearer abc1234"
+            "Authorization" => "Bearer #{@config.api_key}"
           }
         end
       end
